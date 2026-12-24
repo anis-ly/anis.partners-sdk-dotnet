@@ -73,6 +73,10 @@ public sealed class ErrorMappingTests
         ["webhook_endpoint_invalid"] = (typeof(AnisApiException), OrderRefusalOutcome.NotPlaced),
         ["webhook_endpoint_unverified"] = (typeof(AnisApiException), OrderRefusalOutcome.NotPlaced),
 
+        // A transfer operator's refund request. No order call ever answers them.
+        ["refund_not_allowed"] = (typeof(AnisApiException), OrderRefusalOutcome.NotPlaced),
+        ["refund_request_pending"] = (typeof(AnisApiException), OrderRefusalOutcome.NotPlaced),
+
         // Staging-only network rules: published codes, no SDK call produces them.
         ["network_not_removable"] = (typeof(AnisApiException), OrderRefusalOutcome.NotPlaced),
         ["partner_network_limit_reached"] = (typeof(AnisApiException), OrderRefusalOutcome.NotPlaced),

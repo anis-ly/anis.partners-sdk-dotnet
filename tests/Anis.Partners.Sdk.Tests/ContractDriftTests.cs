@@ -70,6 +70,8 @@ public sealed class ContractDriftTests
             typeof(CreateDirectRechargeRequest), typeof(UpdateDirectRechargeRecipientRequest), typeof(DirectRechargeAccepted),
             typeof(DirectRechargesQuery), typeof(WebhookEndpoint), typeof(SetWebhookEndpointRequest),
             typeof(WebhookEvent), typeof(WebhookEventAccepted), typeof(WebhookEventsQuery),
+            typeof(OperatorExchange), typeof(OperatorRefundRequest), typeof(OperatorExchangesQuery),
+            typeof(RequestOperatorRefundRequest), typeof(OperatorRefundAccepted),
         ];
         var schemas = OpenApi.GetProperty("components").GetProperty("schemas");
         foreach (var model in models)
@@ -252,6 +254,9 @@ public sealed class ContractDriftTests
             "POST /v1/wallets/{walletId}/direct-recharges",
             "GET /v1/direct-recharges/{operationId}",
             "PATCH /v1/direct-recharges/{operationId}/recipient",
+            "GET /v1/operator/exchanges",
+            "GET /v1/operator/exchanges/{exchangeId}",
+            "POST /v1/operator/exchanges/{exchangeId}/refund-requests",
             "PUT /v1/webhook-endpoint",
             "POST /v1/webhook-endpoint/test",
             "POST /v1/webhook-events/{eventId}/redeliver",
@@ -434,6 +439,8 @@ public sealed class ContractDriftTests
             [PartnerErrorCode.WebhookEndpointUnverified] = 46,
             [PartnerErrorCode.NetworkNotRemovable] = 47,
             [PartnerErrorCode.PartnerNetworkLimitReached] = 48,
+            [PartnerErrorCode.RefundNotAllowed] = 49,
+            [PartnerErrorCode.RefundRequestPending] = 50,
         };
 
         Assert.All(released, pair => Assert.Equal(pair.Value, (int)pair.Key));

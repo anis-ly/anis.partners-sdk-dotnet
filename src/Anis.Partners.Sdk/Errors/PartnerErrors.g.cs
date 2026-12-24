@@ -122,6 +122,12 @@ public enum PartnerErrorCode
     /// <summary>HTTP 429, retryable. honour Retry-After when present; otherwise use bounded exponential backoff.</summary>
     RateLimited = 26,
 
+    /// <summary>HTTP 409. Read the exchange. A full refund needs inProgress or suspendedDataError; partial refunds are not generally available.</summary>
+    RefundNotAllowed = 49,
+
+    /// <summary>HTTP 409. A request on this exchange already waits for a decision. Read the exchange until it is approved or rejected before sending another.</summary>
+    RefundRequestPending = 50,
+
     /// <summary>HTTP 409, retryable. Use a fresh nonce and signature while preserving the idempotency key for the same business intent.</summary>
     ReplayDetected = 27,
 
@@ -202,6 +208,8 @@ public static class PartnerErrorCodes
         ["purchase_not_allowed"] = PartnerErrorCode.PurchaseNotAllowed,
         ["quantity_unavailable"] = PartnerErrorCode.QuantityUnavailable,
         ["rate_limited"] = PartnerErrorCode.RateLimited,
+        ["refund_not_allowed"] = PartnerErrorCode.RefundNotAllowed,
+        ["refund_request_pending"] = PartnerErrorCode.RefundRequestPending,
         ["replay_detected"] = PartnerErrorCode.ReplayDetected,
         ["request_timeout"] = PartnerErrorCode.RequestTimeout,
         ["resource_not_found"] = PartnerErrorCode.ResourceNotFound,

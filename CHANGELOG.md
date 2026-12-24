@@ -9,9 +9,11 @@ All notable changes to the `Anis.Partners` package. Versions follow [Semantic Ve
 - `Orders.CreateBulkAsync` and `Orders.ResumeBulkAsync`: buy 1 to 20 different cards, at most 100 cards in all, in one order on one invoice, all or nothing. The outcomes and the recovery rule are those of `CreateAsync`.
 - `CreateBulkOrderRequest.TotalOf` adds the lines up exactly.
 - `Order.Lines` on every answer to a bulk order; `CardId` and `Quantity` stay for an order of one card.
+- `OperatorExchanges`, for a company that operates a transfer for Anis: list and read the exchanges on it, and ask for a refund. `RequestRefundAsync` answers when the request is accepted for a decision, not when money moved.
+- `PartnerErrorCode.RefundRequestPending` and `PartnerErrorCode.RefundNotAllowed`.
 - `AnisApiException.RefusedLines` names each card that caused the refusal of a bulk order, with its own code.
 
-`IOrderOperations` has two new members: a class of your own that implements it, such as a test double, must add them.
+`IOrderOperations` has two new members: a class of your own that implements it, such as a test double, must add them. `IAnisPartnersClient` has the new `OperatorExchanges` member.
 
 ## [2.3.0] - 2026-11-11
 
