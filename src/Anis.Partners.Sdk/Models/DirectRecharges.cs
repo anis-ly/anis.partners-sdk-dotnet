@@ -174,6 +174,18 @@ public sealed record DirectRecharge
     /// <summary>PartialRefund.</summary>
     [JsonPropertyName("partialRefund")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public DirectRechargePartialRefund? PartialRefund { get; init; }
+
+    /// <summary>The phone Anis may call about this order. Personal data.</summary>
+    [JsonPropertyName("contactPhone")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? ContactPhone { get; init; }
+
+    /// <summary>The provider's reference, once Anis has recorded it.</summary>
+    [JsonPropertyName("referenceNumber")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? ReferenceNumber { get; init; }
+
+    /// <summary>Why the wallet payment failed; only on paymentFailed.</summary>
+    [JsonPropertyName("paymentFailureReason")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? PaymentFailureReason { get; init; }
 }
 
 /// <summary>A direct recharge summary without recipient or proof.</summary>
@@ -210,6 +222,22 @@ public sealed record DirectRechargeSummary
 
     /// <summary>Whether a settled partial refund exists, including false.</summary>
     [JsonPropertyName("hasPartialRefund")] public required bool HasPartialRefund { get; init; }
+
+    /// <summary>The recorded price before the commission, when stated.</summary>
+    [JsonPropertyName("price")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public Money? Price { get; init; }
+
+    /// <summary>The recorded commission, when stated.</summary>
+    [JsonPropertyName("commission")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public Money? Commission { get; init; }
+
+    /// <summary>The recorded exchange rate, when stated.</summary>
+    [JsonPropertyName("exchangeRate")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? ExchangeRate { get; init; }
+
+    /// <summary>Your note, when supplied.</summary>
+    [JsonPropertyName("note")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? Note { get; init; }
 }
 
 /// <summary>A settled partial refund, only when enabled by the owner.</summary>

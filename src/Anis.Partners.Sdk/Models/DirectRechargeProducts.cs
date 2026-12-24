@@ -193,6 +193,10 @@ public sealed record DirectRechargeRecipientField
     /// <summary>ValidationMessage.</summary>
     [JsonPropertyName("validationMessage")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public LocalizedText? ValidationMessage { get; init; }
+
+    /// <summary>Whether a create must carry a value. An optional field may be left out or sent empty; null when the server does not say, then treat a field that has a validation as required.</summary>
+    [JsonPropertyName("isRequired")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public bool? IsRequired { get; init; }
 }
 
 /// <summary>An available recipient location.</summary>

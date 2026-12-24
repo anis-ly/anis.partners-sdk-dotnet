@@ -131,8 +131,8 @@ public sealed class DirectRechargeOperationsTests
             {"id":"@product@","title":"فودافون كاش مصر","type":"external","payoutCurrency":{"name":"جنيه مصري"},"available":true,
             "recipientFields":[
             {"key":"recipient_number","name":{"ar":"رقم المحفظة","en":"Wallet number"},"kind":"text","for":"recipient","order":1,
-            "validation":"^01[0-9]{9}$","validationMessage":{"ar":"رقم غير صحيح","en":"Invalid number"}},
-            {"key":"recipient_location","name":{"ar":"المدينة","en":"City"},"kind":"list","for":"recipient","order":3},
+            "validation":"^01[0-9]{9}$","validationMessage":{"ar":"رقم غير صحيح","en":"Invalid number"},"isRequired":true},
+            {"key":"recipient_location","name":{"ar":"المدينة","en":"City"},"kind":"list","for":"recipient","order":3,"isRequired":false},
             {"key":"Sender","name":{"ar":"المرسل","en":"Sender"},"kind":"note","for":"sender","order":4}]}
             """);
 
@@ -143,6 +143,7 @@ public sealed class DirectRechargeOperationsTests
         Assert.Equal("^01[0-9]{9}$", product.RecipientFields[0].Validation);
         Assert.Equal("Invalid number", product.RecipientFields[0].ValidationMessage!.En);
         Assert.Null(product.RecipientFields[1].Validation);
+        Assert.Equal([true, false, null], product.RecipientFields.Select(field => field.IsRequired));
         Assert.Equal($"/v1/wallets/{Wallet:D}/direct-recharge-products/{Product:D}", fixture.Stub.LastRequest!.RequestUri!.AbsolutePath);
     }
 
