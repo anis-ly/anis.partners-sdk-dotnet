@@ -1,3 +1,4 @@
+using Anis.Partners.Sdk.Errors;
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using Anis.Partners.Sdk.Models;
@@ -87,6 +88,20 @@ public interface IOrderOperations
     /// nothing, so an operation that was never re-driven stays where it is forever.
     /// </remarks>
     Task<OrderResult> ResumeAsync(Guid walletId, Guid operationId, CreateOrderRequest order, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Buys several different cards on ONE invoice, all or nothing: every card is sold, or nothing is sold or charged.
+    /// Needs <c>orders:create</c>; counts once toward a staff-set <c>orders</c> limit.
+    /// </summary>
+    /// <remarks>
+    /// Everything about the outcome is <see cref="CreateAsync"/>'s: the same five cases, the same rule for the
+    /// operation id. When particular cards caused a refusal, <see cref="AnisApiException.RefusedLines"/> on
+    /// <see cref="OrderNotPlaced.Refusal"/> names each of them, so you can order the others under a NEW operation id.
+    /// </remarks>
+    Task<OrderResult> CreateBulkAsync(Guid walletId, Guid operationId, CreateBulkOrderRequest order, CancellationToken cancellationToken = default);
+
+    /// <summary>Re-drives a bulk order whose outcome is unknown. Same id, same lines, freshly signed; see <see cref="ResumeAsync"/>.</summary>
+    Task<OrderResult> ResumeBulkAsync(Guid walletId, Guid operationId, CreateBulkOrderRequest order, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Reports state. Dispatches nothing, and never carries credentials. Needs <c>orders:read</c> — or

@@ -49,6 +49,46 @@ letters, digits, space and `- _ . : / #`; anything else is refused with `validat
 the account's allowed debt, Anis refuses with `allowed_debt_consent_required` (402); place a new order with
 `UseAllowedDebt = true` only if you intend to spend debt.
 
+## Several cards in one order
+
+`CreateBulkAsync` buys several different cards on **one invoice, all or nothing**: every card is sold, or nothing is
+sold or charged.
+
+```csharp
+BulkOrderLineRequest[] lines =
+[
+    new() { CardId = googlePlay.Id, Quantity = 2, ExpectedUnitPrice = googlePlay.UnitPrice!.Value },
+    new() { CardId = itunes.Id,     Quantity = 1, ExpectedUnitPrice = itunes.UnitPrice!.Value },
+];
+
+var request = new CreateBulkOrderRequest
+{
+    Lines             = lines,
+    ExpectedTotal     = CreateBulkOrderRequest.TotalOf(lines),   // exact decimal
+    ExternalReference = "your-order-123",
+};
+await db.RecordBulkOrderIntentAsync(operationId, walletId, request, ct);   // before sending, as always
+
+var outcome = await anis.Orders.CreateBulkAsync(walletId, operationId, request, ct);
+```
+
+- 1 to 20 lines, each card once, one currency, and at most 100 cards over all the lines. The SDK checks these and the
+  total before the request leaves.
+- The outcomes are the five below, and they mean the same. To recover, call `ResumeBulkAsync` with the same id and the
+  same lines. An id already used for `CreateAsync` is refused here as `idempotency_conflict`, and the other way round.
+- `Order.Lines` replaces `CardId` and `Quantity`. Every credential names its card in `Card.Id`, which matches one line.
+- A refusal caused by particular cards names **each** of them, so you can order the others under a **new** id:
+
+```csharp
+case OrderNotPlaced n when n.Refusal.RefusedLines.Count > 0:
+    foreach (var line in n.Refusal.RefusedLines)
+        basket.Remove(line.CardId, line.Code);   // price_changed, quantity_unavailable, card_unavailable, …
+    break;
+```
+
+  Lines can be refused for different reasons; `Refusal.Code` is then the code of one of them. `RefusedLines` is empty
+  when the refusal is about the whole order, such as the balance.
+
 ## Five outcomes
 
 ```csharp

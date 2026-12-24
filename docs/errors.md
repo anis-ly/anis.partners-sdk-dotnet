@@ -102,6 +102,9 @@ if (failure.Problem.Extensions is { ValueKind: JsonValueKind.Object } extensions
 Absent, null or differently shaped extensions still carry the same typed refusal; preserve their raw JSON
 when needed for forward compatibility and ignore values you cannot safely display.
 
+A bulk order refused because of particular cards names them in `failure.RefusedLines`, each with its own code; see
+[Several cards in one order](orders-and-recovery.md#several-cards-in-one-order).
+
 ## `validation_failed` never names the field
 
 By design: naming the failing member would let anyone probe for valid card ids and price points. The one exception is a Direct recharge recipient, whose field keys are your own input (see above). The SDK

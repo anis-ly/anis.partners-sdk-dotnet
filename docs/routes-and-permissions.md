@@ -16,6 +16,7 @@ SDK chooses the signature profile and the body for you; they are listed so a fai
 | `Catalogue.GetSubcategoryAsync` | `GET /v1/wallets/{walletId}/catalog/subcategories/{subcategoryId}` | `catalogue:read` | read | none | unsigned | `requests` |
 | `Catalogue.ListCardsAsync` / `ListCardsPageAsync` | `GET /v1/wallets/{walletId}/catalog/subcategories/{subcategoryId}/cards` | `catalogue:read` | read | none | unsigned | `requests` |
 | `Orders.CreateAsync` / `ResumeAsync` | `POST /v1/wallets/{walletId}/orders` | `orders:create` | order | the order JSON | **signed, verified** | `requests`, `orders` |
+| `Orders.CreateBulkAsync` / `ResumeBulkAsync` | `POST /v1/wallets/{walletId}/bulk-orders` | `orders:create` | order | the order JSON, with its lines | **signed, verified** | `requests`, `orders` (one request counts once) |
 | `Orders.GetAsync` | `GET /v1/orders/{operationId}` | `orders:read`, or `orders:create` for this application's own orders | read | none | **signed, verified** | `requests` |
 | `OwnedCards.ListAsync` / `ListPageAsync` | `GET /v1/wallets/{walletId}/owned-cards` | `cards:read` | read | none | unsigned | `requests` |
 | `OwnedCards.GetAsync` | `GET /v1/wallets/{walletId}/owned-cards/{soldCardId}` | `cards:read` | read | none | unsigned | `requests` |
@@ -90,7 +91,7 @@ returns its current suspended state; subsequent requests are refused by admissio
   `status`, `since` and `cursor`; its page size is fixed at 50.
 - **Not covered.** The wallet statement and wallet-to-wallet transfer are not routes of this version.
 
-The route table above lists the 39 routes of this version. The gateway also publishes three staging-only test operations for the allowed-network rules (`GET` and `POST /v1/application/networks`, `POST /v1/application/networks/remove`); they are never part of this SDK, and the drift test skips exactly those three. Their two error codes (`network_not_removable`, `partner_network_limit_reached`) are known to `PartnerErrorCode`.
+The route table above lists the 40 routes of this version. The gateway also publishes three staging-only test operations for the allowed-network rules (`GET` and `POST /v1/application/networks`, `POST /v1/application/networks/remove`); they are never part of this SDK, and the drift test skips exactly those three. Their two error codes (`network_not_removable`, `partner_network_limit_reached`) are known to `PartnerErrorCode`.
 
 ## Before a call is looked at
 

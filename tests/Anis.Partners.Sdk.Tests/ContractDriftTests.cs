@@ -59,6 +59,7 @@ public sealed class ContractDriftTests
         [
             typeof(MeterPackage), typeof(MeterCharge), typeof(MeterChargeSummary), typeof(MeterChargePackage),
             typeof(MeterReceipt), typeof(MeterToken), typeof(MeterTax), typeof(MeterFailure), typeof(MeterRefund),
+            typeof(CreateBulkOrderRequest), typeof(BulkOrderLineRequest),
             typeof(CreateMeterChargeRequest), typeof(MeterChargeAccepted), typeof(MeterChargesQuery),
             typeof(DirectRechargeProduct), typeof(DirectRechargeProductSummary), typeof(DirectRechargeCategory),
             typeof(DirectRechargeCurrency), typeof(DirectRechargeLimits), typeof(DirectRechargeRecipientField),
@@ -84,6 +85,21 @@ public sealed class ContractDriftTests
                 .Where(property => property.IsDefined(typeof(RequiredMemberAttribute)) || property.SetMethod is null)
                 .Select(Name).Order(StringComparer.Ordinal));
         }
+    }
+
+    // Order models are lenient on purpose: a member missing from an answer must never hide codes the partner paid for.
+    [Theory]
+    [InlineData(typeof(Order))]
+    [InlineData(typeof(OrderLine))]
+    public void Order_answer_members_match_the_owner_schema_and_none_is_demanded(Type model)
+    {
+        var members = model.GetProperties().Where(property => property.GetCustomAttribute<JsonPropertyNameAttribute>() is not null).ToArray();
+
+        Assert.Equal(
+            OpenApi.GetProperty("components").GetProperty("schemas").GetProperty(model.Name).GetProperty("properties")
+                .EnumerateObject().Select(property => property.Name).Order(StringComparer.Ordinal),
+            members.Select(member => member.GetCustomAttribute<JsonPropertyNameAttribute>()!.Name).Order(StringComparer.Ordinal));
+        Assert.DoesNotContain(members, member => member.IsDefined(typeof(RequiredMemberAttribute)));
     }
 
     /// <summary>
@@ -222,6 +238,7 @@ public sealed class ContractDriftTests
             "POST /v1/application/suspend",
             "POST /v1/keys/{keyId}/revoke",
             "POST /v1/wallets/{walletId}/orders",
+            "POST /v1/wallets/{walletId}/bulk-orders",
             "GET /v1/orders/{operationId}",
             "POST /v1/wallets/{walletId}/owned-cards/{soldCardId}/reveal",
             "POST /v1/wallets/{walletId}/invoices/{invoiceId}/owned-cards/reveal",
