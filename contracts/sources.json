@@ -6,7 +6,7 @@
       "source": "contracts/error-catalogue.json",
       "sourceModified": false,
       "target": "contracts/error-catalogue.json",
-      "sha256": "b4c3388500b4735ffa560b010aaee78e52867098d5db10015a92787ba9fe03c3"
+      "sha256": "6213c7833f88582b35bd8710bcf04b41c10be899f5f73cb54177af49178703f6"
     },
     {
       "repository": "anis.partners-consumers-gateway",
@@ -14,7 +14,7 @@
       "source": "contracts/openapi/partner-public-v1.json",
       "sourceModified": false,
       "target": "contracts/partner-public-v1.json",
-      "sha256": "abb5dd431305e6822e7cc055f7b981d6bdf2c41544b86b6c370f8da490a3af21"
+      "sha256": "134aba5707a611d8e7864281834082ae62c8f3c2c77702c2f36c59ffb7fe1f8c"
     },
     {
       "repository": "anis.partners-sdk-conformance",

@@ -56,7 +56,7 @@ public enum PartnerErrorCode
     /// <summary>HTTP 409. Choose an available transfer priced for this wallet tier.</summary>
     DirectRechargeProductUnavailable = 42,
 
-    /// <summary>HTTP 409. Reuse the key only for identical intent. This code does not say the original request failed: it may already have been accepted and charged, so never assume nothing was charged; read the original operation by its id (the meter charge or the direct recharge) before any new attempt. A repeated create whose id is still unknown to this application a minute after it was admitted also closes as idempotency_conflict (409); use a new UUID only for a genuinely new operation.</summary>
+    /// <summary>HTTP 409. Reuse the key only for identical intent. This code does not say the original request failed: it may already have been accepted and charged, so never assume nothing was charged; read the original operation by its id (the meter charge or the direct recharge) before any new attempt. For an operator refund request, read the exchange: its refundRequests show what was accepted. A repeated create whose id is still unknown to this application a minute after it was admitted also closes as idempotency_conflict (409); use a new UUID only for a genuinely new operation.</summary>
     IdempotencyConflict = 11,
 
     /// <summary>HTTP 409. Submit a new operation only after the authoritative balance or allowed-debt state changes.</summary>
