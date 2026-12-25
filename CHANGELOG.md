@@ -15,6 +15,10 @@ All notable changes to the `Anis.Partners` package. Versions follow [Semantic Ve
 - `DirectRecharge.ContactPhone`, `ReferenceNumber` and `PaymentFailureReason` on a full read, and `DirectRechargeSummary.Price`, `Commission`, `ExchangeRate` and `Note` on a list item. All of them are optional.
 - `AnisApiException.RefusedLines` names each card that caused the refusal of a bulk order, with its own code.
 
+### Fixed
+
+- Printing a `CreateDirectRechargeRequest` or a `DirectRecharge` no longer shows the contact phone or the note.
+
 `IOrderOperations` has two new members: a class of your own that implements it, such as a test double, must add them. `IAnisPartnersClient` has the new `OperatorExchanges` member.
 
 ## [2.3.0] - 2026-11-11

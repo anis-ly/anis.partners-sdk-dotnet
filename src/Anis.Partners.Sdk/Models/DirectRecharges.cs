@@ -66,6 +66,9 @@ public sealed record CreateDirectRechargeRequest
     /// </summary>
     [JsonPropertyName("contactPhone")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? ContactPhone { get; init; }
+
+    /// <summary>The contact phone, the note and the recipient are personal data and never reach a log through formatting.</summary>
+    public override string ToString() => $"CreateDirectRechargeRequest {{ ProductId = {ProductId}, PayoutAmount = {PayoutAmount}, ExpectedTotal = {ExpectedTotal} }}";
 }
 
 /// <summary>A recipient field supplied by the partner.</summary>
@@ -186,6 +189,9 @@ public sealed record DirectRecharge
     /// <summary>Why the wallet payment failed; only on paymentFailed.</summary>
     [JsonPropertyName("paymentFailureReason")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? PaymentFailureReason { get; init; }
+
+    /// <summary>The contact phone, the note and the recipient are personal data and never reach a log through formatting.</summary>
+    public override string ToString() => $"DirectRecharge {{ OperationId = {OperationId}, Number = {Number}, Status = {Status} }}";
 }
 
 /// <summary>A direct recharge summary without recipient or proof.</summary>

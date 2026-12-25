@@ -244,6 +244,15 @@ public sealed class DirectRechargeOperationsTests
         var read = await fixture.Client.DirectRecharges.GetAsync(Operation, TestContext.Current.CancellationToken);
 
         Assert.DoesNotContain("0101", read.Recipient[0].ToString(), StringComparison.Ordinal);
+
+        var create = new CreateDirectRechargeRequest
+        {
+            ProductId = Operation, PayoutAmount = "10.000", ExpectedTotal = new Money(10m, "LYD"), Recipient = [input],
+            Note = "private-note", ContactPhone = "private-phone",
+        };
+
+        Assert.DoesNotContain("private-", create.ToString(), StringComparison.Ordinal);
+        Assert.DoesNotContain("private-", (read with { Note = "private-note", ContactPhone = "private-phone" }).ToString(), StringComparison.Ordinal);
     }
 
     [Theory]
