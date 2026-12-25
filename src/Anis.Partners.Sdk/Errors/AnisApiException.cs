@@ -33,6 +33,7 @@ public class AnisApiException : Exception
         Code = PartnerErrorCodes.Parse(problem.Code);
         RetryAfter = retryAfter;
         IsReplayed = isReplayed;
+        RefusedLines = RefusedOrderLine.Read(problem.Extensions);
     }
 
     /// <summary>The whole problem as returned.</summary>
@@ -67,6 +68,12 @@ public class AnisApiException : Exception
     /// order on your side; a new attempt needs a new operation id.
     /// </remarks>
     public bool IsReplayed { get; }
+
+    /// <summary>
+    /// The cards that caused the refusal of a bulk order, each with its own code. Empty when the refusal is about the
+    /// whole order (a balance, for example) and on every other call.
+    /// </summary>
+    public IReadOnlyList<RefusedOrderLine> RefusedLines { get; }
 
     /// <summary>
     /// Whether the catalogue marks this code retryable. An unknown code is never assumed to be.

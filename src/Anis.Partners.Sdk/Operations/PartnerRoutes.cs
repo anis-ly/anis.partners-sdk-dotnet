@@ -39,6 +39,7 @@ internal static class PartnerRoutes
         new("POST", "/v1/application/suspend", SignatureProfile.BodylessNonceMutation, SignsResponse: true, RouteId: "partner.access.application.suspend", RequiredScope: null, WalletBound: false),
         new("POST", "/v1/keys/{keyId}/revoke", SignatureProfile.BodylessNonceMutation, SignsResponse: true, RouteId: "partner.access.key.revoke", RequiredScope: null, WalletBound: false),
         new("POST", "/v1/wallets/{walletId}/orders", SignatureProfile.OrderMutation, SignsResponse: true, RouteId: "partner.orders.create", RequiredScope: "orders:create", WalletBound: true),
+        new("POST", "/v1/wallets/{walletId}/bulk-orders", SignatureProfile.OrderMutation, SignsResponse: true, RouteId: "partner.bulk-orders.create", RequiredScope: "orders:create", WalletBound: true),
         new("GET", "/v1/orders/{operationId}", SignatureProfile.SafeRead, SignsResponse: true, RouteId: "partner.orders.read", RequiredScope: "orders:read", WalletBound: false),
         new("POST", "/v1/wallets/{walletId}/owned-cards/{soldCardId}/reveal", SignatureProfile.BodylessNonceMutation, SignsResponse: true, RouteId: "partner.cards.reveal", RequiredScope: "cards:reveal", WalletBound: true),
         new("POST", "/v1/wallets/{walletId}/invoices/{invoiceId}/owned-cards/reveal", SignatureProfile.BodylessNonceMutation, SignsResponse: true, RouteId: "partner.invoices.cards.reveal", RequiredScope: "cards:reveal", WalletBound: true),

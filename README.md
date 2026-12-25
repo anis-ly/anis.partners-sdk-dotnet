@@ -136,6 +136,9 @@ switch (outcome)
 }
 ```
 
+Several different cards on one invoice, all or nothing: `anis.Orders.CreateBulkAsync` — see
+[Several cards in one order](docs/orders-and-recovery.md#several-cards-in-one-order).
+
 Every outcome is a value — a refusal, a timeout and an answer that could not be verified included — so one
 `switch` handles them all and `ResumeAsync` returns the same five cases. The call throws only for a mistake in the
 call itself (an invalid request, a signer that failed before anything was sent) or when your own token cancels it.

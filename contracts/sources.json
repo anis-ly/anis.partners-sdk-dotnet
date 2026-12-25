@@ -10,11 +10,11 @@
     },
     {
       "repository": "anis.partners-consumers-gateway",
-      "revision": "fcfb4f0ea1f75a9546ba28e94c699a1a9d95d23c",
+      "revision": "6d18e9efe435da3165f0bf564299160b804d548b",
       "source": "contracts/openapi/partner-public-v1.json",
-      "sourceModified": true,
+      "sourceModified": false,
       "target": "contracts/partner-public-v1.json",
-      "sha256": "1eb3aeaf583cf3c0d1cd01b68e697e241ced5995a002d61cf26e11325ad106e0"
+      "sha256": "9eab73799b3ae48c04583c3c5dae89bb281ab1610882210f4ec36a1ea0006e18"
     },
     {
       "repository": "anis.partners-sdk-conformance",
@@ -106,11 +106,19 @@
     },
     {
       "repository": "anis.partners-sdk-conformance",
-      "revision": "98c84008b625b6243f27e650f288a62214ecdb8a",
+      "revision": "1558acc19c514b2e4a1aa60d346d6ac230cad73c",
+      "source": "vectors/request/RQ-10-bulk-order-mutation.json",
+      "sourceModified": false,
+      "target": "tests/Anis.Partners.Sdk.Tests/vectors/request/RQ-10-bulk-order-mutation.json",
+      "sha256": "bd6ba22ff23f4ddc051c25c449ac95b800ba0bceff34586eed899b30df6284fd"
+    },
+    {
+      "repository": "anis.partners-sdk-conformance",
+      "revision": "1558acc19c514b2e4a1aa60d346d6ac230cad73c",
       "source": "vectors/request/manifest.json",
       "sourceModified": false,
       "target": "tests/Anis.Partners.Sdk.Tests/vectors/request/manifest.json",
-      "sha256": "9c6f6639236367016b138ec127e23ba6568189c954cd5943af0277c03c17b233"
+      "sha256": "74e027d89078aeddd3a1bd0e8f3579fffa461f8a374f6b7be41cf599f574be9b"
     },
     {
       "repository": "anis.partners-sdk-conformance",
@@ -410,6 +418,22 @@
     },
     {
       "repository": "anis.partners-sdk-conformance",
+      "revision": "1558acc19c514b2e4a1aa60d346d6ac230cad73c",
+      "source": "vectors/response/RS-011-bulk-order-201-created.json",
+      "sourceModified": false,
+      "target": "tests/Anis.Partners.Sdk.Tests/vectors/response/RS-011-bulk-order-201-created.json",
+      "sha256": "d456b7302ea5b59561cd0338e3a76698074939d307a1a1d331c43ac3966e5ac9"
+    },
+    {
+      "repository": "anis.partners-sdk-conformance",
+      "revision": "1558acc19c514b2e4a1aa60d346d6ac230cad73c",
+      "source": "vectors/response/RS-012-bulk-order-409-refused-lines.json",
+      "sourceModified": false,
+      "target": "tests/Anis.Partners.Sdk.Tests/vectors/response/RS-012-bulk-order-409-refused-lines.json",
+      "sha256": "fea2f324b133f169d8fd0864121e13c9abb08458999ef765613444586ca106c0"
+    },
+    {
+      "repository": "anis.partners-sdk-conformance",
       "revision": "98c84008b625b6243f27e650f288a62214ecdb8a",
       "source": "vectors/response/RS-101-signed-by-next-key.json",
       "sourceModified": false,
@@ -514,11 +538,11 @@
     },
     {
       "repository": "anis.partners-sdk-conformance",
-      "revision": "98c84008b625b6243f27e650f288a62214ecdb8a",
+      "revision": "1558acc19c514b2e4a1aa60d346d6ac230cad73c",
       "source": "vectors/response/manifest.json",
       "sourceModified": false,
       "target": "tests/Anis.Partners.Sdk.Tests/vectors/response/manifest.json",
-      "sha256": "b8f94ed795347bf6f635a776529b90cc8a54c5f5c93c3aa808271e2b605c0d0e"
+      "sha256": "5d8de42152d00f49a27d3f38a3f93e60b8f6325f1edf2aae243e7e5804fadfca"
     },
     {
       "repository": "anis.partners-sdk-conformance",

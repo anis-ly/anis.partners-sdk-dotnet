@@ -61,6 +61,72 @@ public sealed record CreateOrderRequest
     [JsonPropertyName("useAllowedDebt")] public bool UseAllowedDebt { get; init; }
 }
 
+/// <summary>Several different cards to buy together: one order, one invoice, all or nothing.</summary>
+/// <remarks>
+/// A closed DTO, like <see cref="CreateOrderRequest"/>. Every line's price is checked against its card's current
+/// price, as well as the total. Use <see cref="TotalOf"/> for the total; never add prices with a double.
+/// </remarks>
+public sealed record CreateBulkOrderRequest
+{
+    /// <summary>The most different cards one bulk order takes.</summary>
+    public const int MaxLines = 20;
+
+    /// <summary>The most cards one bulk order takes, over all its lines.</summary>
+    public const int MaxCards = 100;
+
+    /// <summary>The cards, 1 to 20 lines, each card once. All quantities together are at most 100.</summary>
+    [JsonPropertyName("lines")] public required IReadOnlyList<BulkOrderLineRequest> Lines { get; init; }
+
+    /// <summary>The sum of unit price times quantity over the lines, exactly.</summary>
+    [JsonPropertyName("expectedTotal")] public required Money ExpectedTotal { get; init; }
+
+    /// <summary>Your own reference, 1 to 100 safe characters.</summary>
+    [JsonPropertyName("externalReference")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ExternalReference { get; init; }
+
+    /// <summary>Defaults to false and is never silently enabled.</summary>
+    [JsonPropertyName("useAllowedDebt")] public bool UseAllowedDebt { get; init; }
+
+    /// <summary>The exact total of these lines, in the currency of the first one.</summary>
+    /// <param name="lines">The lines to add up; at least one.</param>
+    public static Money TotalOf(IReadOnlyList<BulkOrderLineRequest> lines)
+    {
+        ArgumentNullException.ThrowIfNull(lines);
+
+        if (lines.Count == 0)
+            throw new ArgumentException("A bulk order needs at least one line.", nameof(lines));
+
+        return new Money(lines.Sum(line => line.ExpectedUnitPrice.Multiply(line.Quantity).Amount), lines[0].ExpectedUnitPrice.Currency);
+    }
+}
+
+/// <summary>One card of a bulk order.</summary>
+public sealed record BulkOrderLineRequest
+{
+    /// <summary>The catalogue card to buy. Each card appears in one line only.</summary>
+    [JsonPropertyName("cardId")] public required Guid CardId { get; init; }
+
+    /// <summary>How many, at least one.</summary>
+    [JsonPropertyName("quantity")] public required int Quantity { get; init; }
+
+    /// <summary>The unit price READ FROM THE CATALOGUE. Do not compute one.</summary>
+    [JsonPropertyName("expectedUnitPrice")] public required Money ExpectedUnitPrice { get; init; }
+}
+
+/// <summary>One card of a bulk order, as its answers state it.</summary>
+public sealed record OrderLine
+{
+    /// <summary>The ordered card. It is <c>Card.Id</c> on each of this line's credentials.</summary>
+    [JsonPropertyName("cardId")] public Guid CardId { get; init; }
+
+    /// <summary>How many.</summary>
+    [JsonPropertyName("quantity")] public int Quantity { get; init; }
+
+    /// <summary>What was charged for this line. Present when the order is completed.</summary>
+    [JsonPropertyName("total")] public Money? Total { get; init; }
+}
+
 /// <summary>An order as the surface reports it.</summary>
 public sealed record Order
 {
@@ -76,11 +142,14 @@ public sealed record Order
     /// <summary>The wallet it was bought from.</summary>
     [JsonPropertyName("walletId")] public Guid? WalletId { get; init; }
 
-    /// <summary>The catalogue card.</summary>
+    /// <summary>The catalogue card. Null on a bulk order, which has <see cref="Lines"/> instead.</summary>
     [JsonPropertyName("cardId")] public Guid? CardId { get; init; }
 
-    /// <summary>How many.</summary>
+    /// <summary>How many. Null on a bulk order, which has <see cref="Lines"/> instead.</summary>
     [JsonPropertyName("quantity")] public int? Quantity { get; init; }
+
+    /// <summary>The cards of a bulk order, on every answer to one. Null on an order of one card.</summary>
+    [JsonPropertyName("lines")] public IReadOnlyList<OrderLine>? Lines { get; init; }
 
     /// <summary>What it cost.</summary>
     [JsonPropertyName("total")] public Money? Total { get; init; }

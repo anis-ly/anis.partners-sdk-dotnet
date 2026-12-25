@@ -35,19 +35,40 @@ internal sealed class OrderOperations(
     public Task<OrderResult> ResumeAsync(Guid walletId, Guid operationId, CreateOrderRequest order, CancellationToken cancellationToken = default)
         => SendAsync(walletId, operationId, order, resuming: true, cancellationToken);
 
+    public Task<OrderResult> CreateBulkAsync(Guid walletId, Guid operationId, CreateBulkOrderRequest order, CancellationToken cancellationToken = default)
+        => SendAsync(walletId, operationId, order, resuming: false, cancellationToken);
+
+    public Task<OrderResult> ResumeBulkAsync(Guid walletId, Guid operationId, CreateBulkOrderRequest order, CancellationToken cancellationToken = default)
+        => SendAsync(walletId, operationId, order, resuming: true, cancellationToken);
+
     public Task<Order> GetAsync(Guid operationId, CancellationToken cancellationToken = default)
         => transport.GetAsync<Order>("/v1/orders/{operationId}", $"v1/orders/{operationId:D}", SignatureProfile.SafeRead, cancellationToken);
 
-    private async Task<OrderResult> SendAsync(Guid walletId, Guid operationId, CreateOrderRequest order, bool resuming, CancellationToken cancellationToken)
+    private Task<OrderResult> SendAsync(Guid walletId, Guid operationId, CreateOrderRequest order, bool resuming, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(order);
 
         Guard(order);
 
+        return SendAsync("/v1/wallets/{walletId}/orders", $"v1/wallets/{walletId:D}/orders", operationId, order, resuming, cancellationToken);
+    }
+
+    private Task<OrderResult> SendAsync(Guid walletId, Guid operationId, CreateBulkOrderRequest order, bool resuming, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(order);
+
+        Guard(order);
+
+        return SendAsync("/v1/wallets/{walletId}/bulk-orders", $"v1/wallets/{walletId:D}/bulk-orders", operationId, order, resuming, cancellationToken);
+    }
+
+    // One path for both kinds of order: what an answer means never depends on how many cards were ordered.
+    private async Task<OrderResult> SendAsync<TOrder>(string route, string path, Guid operationId, TOrder order, bool resuming, CancellationToken cancellationToken)
+    {
         try
         {
             var (response, body) = await transport
-                .PostOrderAsync("/v1/wallets/{walletId}/orders", $"v1/wallets/{walletId:D}/orders", order, operationId, cancellationToken)
+                .PostOrderAsync(route, path, order, operationId, cancellationToken)
                 .ConfigureAwait(false);
 
             using (response)
@@ -187,6 +208,48 @@ internal sealed class OrderOperations(
         {
             throw new ArgumentException(
                 "ExpectedUnitPrice and ExpectedTotal must carry the same currency.",
+                nameof(order));
+        }
+    }
+
+    // The gateway's rules for the lines, for the same reason as above.
+    private static void Guard(CreateBulkOrderRequest order)
+    {
+        ArgumentNullException.ThrowIfNull(order.Lines, nameof(order));
+
+        if (order.Lines.Count is < 1 or > CreateBulkOrderRequest.MaxLines)
+            throw new ArgumentException($"A bulk order takes 1 to {CreateBulkOrderRequest.MaxLines} lines, not {order.Lines.Count}.", nameof(order));
+
+        foreach (var line in order.Lines)
+        {
+            ArgumentNullException.ThrowIfNull(line, nameof(order));
+
+            if (line.Quantity < 1)
+                throw new ArgumentOutOfRangeException(nameof(order), line.Quantity, "Every line must be for at least one card.");
+
+            if (line.ExpectedUnitPrice.Amount <= 0 || line.ExpectedUnitPrice.ToWireAmount() == "0.000")
+                throw new ArgumentOutOfRangeException(nameof(order), line.ExpectedUnitPrice.Amount, "ExpectedUnitPrice must be greater than zero.");
+
+            if (!string.Equals(line.ExpectedUnitPrice.Currency, order.ExpectedTotal.Currency, StringComparison.Ordinal))
+                throw new ArgumentException("Every line and ExpectedTotal must carry the same currency.", nameof(order));
+        }
+
+        if (order.Lines.Select(line => line.CardId).Distinct().Count() != order.Lines.Count)
+            throw new ArgumentException("Each card appears in one line only; put its whole quantity there.", nameof(order));
+
+        // Added as long, so two huge quantities are refused rather than overflowing.
+        var cards = order.Lines.Sum(line => (long)line.Quantity);
+
+        if (cards > CreateBulkOrderRequest.MaxCards)
+            throw new ArgumentOutOfRangeException(nameof(order), cards, $"A bulk order takes at most {CreateBulkOrderRequest.MaxCards} cards over all its lines.");
+
+        var expected = CreateBulkOrderRequest.TotalOf(order.Lines);
+
+        if (expected.Amount != order.ExpectedTotal.Amount)
+        {
+            throw new ArgumentException(
+                $"ExpectedTotal is {order.ExpectedTotal.ToWireAmount()} but the lines add up to {expected.ToWireAmount()}. "
+                + "Use CreateBulkOrderRequest.TotalOf rather than a double.",
                 nameof(order));
         }
     }
