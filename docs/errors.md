@@ -72,13 +72,9 @@ Seven codes arrive as the base `AnisApiException`; read `Code`.
 | `package_unavailable` | 409 | the meter package is not available | choose an available package; new operation id |
 | `direct_recharge_product_unavailable` | 409 | the product is unavailable, is not sold to this wallet, or has no price for its tier | choose an available product priced for this wallet |
 | `amount_out_of_range` | 422 | the amount is outside the product's limits | quote again and choose an amount within the limits |
-| `refund_request_pending` | 409 | a transfer operator already asked for a refund of this exchange and it waits for a decision | read the exchange; ask again only after a rejection |
-| `refund_not_allowed` | 409 | the exchange's state, the amount or the kind of refund does not allow it | read the exchange; ask for a full refund while it is `InProgress` or `SuspendedDataError` |
 | `direct_recharge_not_suspended` | 409 | a recipient change was sent while the direct recharge is not paused | read the direct recharge; recipient changes need `SuspendedDataError` |
 | `webhook_endpoint_invalid` | 422 | the URL breaks the rules | HTTPS, port 443, a host name that contains a dot, no user-info or fragment, at most 2048 characters |
 | `webhook_endpoint_unverified` | 409 | the endpoint has not passed verification | set an endpoint and complete verification before testing or redelivering |
-
-The two refund codes are thrown by `OperatorExchanges.RequestRefundAsync` and concern no purchase.
 
 The first four are definitive refusals of a purchase: `CreateAsync` returns them as `…NotPlaced`. The last three
 belong to signed changes of the endpoint and are thrown; they say nothing about any purchase. A meter failure

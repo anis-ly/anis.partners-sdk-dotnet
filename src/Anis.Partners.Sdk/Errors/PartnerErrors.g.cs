@@ -56,7 +56,7 @@ public enum PartnerErrorCode
     /// <summary>HTTP 409. Choose an available transfer priced for this wallet tier.</summary>
     DirectRechargeProductUnavailable = 42,
 
-    /// <summary>HTTP 409. Reuse the key only for identical intent. This code does not say the original request failed: it may already have been accepted and charged, so never assume nothing was charged; read the original operation by its id (the meter charge or the direct recharge) before any new attempt. For an operator refund request, read the exchange: its refundRequests show what was accepted. A repeated create whose id is still unknown to this application a minute after it was admitted also closes as idempotency_conflict (409); use a new UUID only for a genuinely new operation.</summary>
+    /// <summary>HTTP 409. Reuse the key only for identical intent. This code does not say the original request failed: it may already have been accepted and charged, so never assume nothing was charged; read the original operation by its id (the meter charge or the direct recharge) before any new attempt. A repeated create whose id is still unknown to this application a minute after it was admitted also closes as idempotency_conflict (409); use a new UUID only for a genuinely new operation.</summary>
     IdempotencyConflict = 11,
 
     /// <summary>HTTP 409. Submit a new operation only after the authoritative balance or allowed-debt state changes.</summary>
@@ -121,12 +121,6 @@ public enum PartnerErrorCode
 
     /// <summary>HTTP 429, retryable. honour Retry-After when present; otherwise use bounded exponential backoff.</summary>
     RateLimited = 26,
-
-    /// <summary>HTTP 409. Read the exchange. A full refund needs inProgress or suspendedDataError; partial refunds are not generally available.</summary>
-    RefundNotAllowed = 49,
-
-    /// <summary>HTTP 409. A request on this exchange already waits for a decision. Read the exchange until it is approved or rejected before sending another.</summary>
-    RefundRequestPending = 50,
 
     /// <summary>HTTP 409, retryable. Use a fresh nonce and signature while preserving the idempotency key for the same business intent.</summary>
     ReplayDetected = 27,
@@ -208,8 +202,6 @@ public static class PartnerErrorCodes
         ["purchase_not_allowed"] = PartnerErrorCode.PurchaseNotAllowed,
         ["quantity_unavailable"] = PartnerErrorCode.QuantityUnavailable,
         ["rate_limited"] = PartnerErrorCode.RateLimited,
-        ["refund_not_allowed"] = PartnerErrorCode.RefundNotAllowed,
-        ["refund_request_pending"] = PartnerErrorCode.RefundRequestPending,
         ["replay_detected"] = PartnerErrorCode.ReplayDetected,
         ["request_timeout"] = PartnerErrorCode.RequestTimeout,
         ["resource_not_found"] = PartnerErrorCode.ResourceNotFound,

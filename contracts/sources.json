@@ -2,19 +2,19 @@
   "files": [
     {
       "repository": "anis.partners-consumers-gateway",
-      "revision": "3ec21d4487b9e1834eaed26c36c723773f9e8041",
+      "revision": "18ca653547b115f56c3cd989c615c82dd145970a",
       "source": "contracts/error-catalogue.json",
       "sourceModified": false,
       "target": "contracts/error-catalogue.json",
-      "sha256": "6213c7833f88582b35bd8710bcf04b41c10be899f5f73cb54177af49178703f6"
+      "sha256": "4048623c5c72688fe7debc4ac62d6294025f2e28403ad29f5e7716e8b2050229"
     },
     {
       "repository": "anis.partners-consumers-gateway",
-      "revision": "3ec21d4487b9e1834eaed26c36c723773f9e8041",
+      "revision": "18ca653547b115f56c3cd989c615c82dd145970a",
       "source": "contracts/openapi/partner-public-v1.json",
       "sourceModified": false,
       "target": "contracts/partner-public-v1.json",
-      "sha256": "134aba5707a611d8e7864281834082ae62c8f3c2c77702c2f36c59ffb7fe1f8c"
+      "sha256": "c6f6e06b614ba1034fa70bb7c1413c05c23379c1514727df0f88ecd9fb4900a0"
     },
     {
       "repository": "anis.partners-sdk-conformance",

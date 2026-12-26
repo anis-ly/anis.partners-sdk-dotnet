@@ -39,9 +39,6 @@ public interface IAnisPartnersClient
     /// <summary>Direct recharge purchases, recipient correction and recovery.</summary>
     IDirectRechargeOperations DirectRecharges { get; }
 
-    /// <summary>For a company that operates a transfer for Anis: its exchanges and refund requests.</summary>
-    IOperatorExchangeOperations OperatorExchanges { get; }
-
     /// <summary>This application’s webhook endpoint.</summary>
     IWebhookEndpointOperations WebhookEndpoint { get; }
 
@@ -98,7 +95,6 @@ public sealed class AnisPartnersClient : IAnisPartnersClient
         MeterCharges = new MeterChargeOperations(transport);
         DirectRechargeProducts = new DirectRechargeProductOperations(transport);
         DirectRecharges = new DirectRechargeOperations(transport);
-        OperatorExchanges = new OperatorExchangeOperations(transport);
         WebhookEndpoint = new WebhookEndpointOperations(transport);
         WebhookEvents = new WebhookEventOperations(transport);
         OwnedCards = new OwnedCardOperations(transport);
@@ -183,9 +179,6 @@ public sealed class AnisPartnersClient : IAnisPartnersClient
 
     /// <inheritdoc/>
     public IDirectRechargeOperations DirectRecharges { get; }
-
-    /// <inheritdoc/>
-    public IOperatorExchangeOperations OperatorExchanges { get; }
 
     /// <inheritdoc/>
     public IWebhookEndpointOperations WebhookEndpoint { get; }

@@ -35,9 +35,6 @@ SDK chooses the signature profile and the body for you; they are listed so a fai
 | `DirectRecharges.CreateAsync` / `ResumeAsync` | `POST /v1/wallets/{walletId}/direct-recharges` | `direct_recharges:create` | order (your operation id as `Idempotency-Key`) | the recharge JSON | **signed, verified** | `requests`, `orders` |
 | `DirectRecharges.GetAsync` | `GET /v1/direct-recharges/{operationId}` | `direct_recharges:read` | read | none | **signed, verified** | `requests` |
 | `DirectRecharges.UpdateRecipientAsync` | `PATCH /v1/direct-recharges/{operationId}/recipient` | `direct_recharges:create` | nonce mutation | the recipient JSON | **signed 202 + Location, verified** | `requests` |
-| `OperatorExchanges.GetOperatorExchangesAsync` / `GetOperatorExchangesPageAsync` | `GET /v1/operator/exchanges` | `operator_exchanges:read` | read | none | **signed, verified** | `requests` |
-| `OperatorExchanges.GetAsync` | `GET /v1/operator/exchanges/{exchangeId}` | `operator_exchanges:read` | read | none | **signed, verified** | `requests` |
-| `OperatorExchanges.RequestRefundAsync` | `POST /v1/operator/exchanges/{exchangeId}/refund-requests` | `operator_refunds:create` | order (your key as `Idempotency-Key`) | the refund JSON | **signed 202, verified** | `requests` |
 | `WebhookEndpoint.GetAsync` | `GET /v1/webhook-endpoint` | none | read | none | unsigned | `requests` |
 | `WebhookEndpoint.SetAsync` | `PUT /v1/webhook-endpoint` | none | nonce mutation | `{ "url": "..." }` | **signed, verified** | `requests` |
 | `WebhookEndpoint.TestAsync` | `POST /v1/webhook-endpoint/test` | none | nonce mutation | exactly `{}` | **signed, verified** | `requests` |
@@ -94,7 +91,7 @@ returns its current suspended state; subsequent requests are refused by admissio
   `status`, `since` and `cursor`; its page size is fixed at 50.
 - **Not covered.** The wallet statement and wallet-to-wallet transfer are not routes of this version.
 
-The route table above lists the 43 routes of this version. The gateway also publishes three staging-only test operations for the allowed-network rules (`GET` and `POST /v1/application/networks`, `POST /v1/application/networks/remove`); they are never part of this SDK, and the drift test skips exactly those three. Their two error codes (`network_not_removable`, `partner_network_limit_reached`) are known to `PartnerErrorCode`.
+The route table above lists the 40 routes of this version. The gateway also publishes three staging-only test operations for the allowed-network rules (`GET` and `POST /v1/application/networks`, `POST /v1/application/networks/remove`); they are never part of this SDK, and the drift test skips exactly those three. Their two error codes (`network_not_removable`, `partner_network_limit_reached`) are known to `PartnerErrorCode`.
 
 ## Before a call is looked at
 

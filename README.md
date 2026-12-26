@@ -245,28 +245,12 @@ signature is discarded (`SignatureMissing`), and an information read's answer is
 read, an unverifiable response raises `UnverifiableResponseException`; order calls return `OrderOutcomeUnknown`. Both
 discard the unverified content.
 
-## Operating a transfer for Anis
-
-Only for a company Anis assigned a transfer to. It reads every exchange on it and asks for refunds; it has no wallet
-and cannot buy.
-
-```csharp
-await foreach (var exchange in anis.OperatorExchanges.GetOperatorExchangesAsync(new() { Status = OperatorExchangeStatus.InProgress }))
-    Console.WriteLine($"{exchange.Number}: {exchange.Status}");
-
-// Save the key and the request first. After a timeout, repeat both: you get the same request id.
-var refund = await anis.OperatorExchanges.RequestRefundAsync(exchangeId, savedKey,
-    new() { Type = OperatorRefundType.Full, Reason = "The order cannot be delivered" });
-```
-
-The answer means the request waits for a decision, not that money moved. Read the exchange and look at `RefundRequests`.
-
 ## What is covered
 
-All 43 routes this version speaks, in thirteen operation groups — `Access`, `Profile`, `Wallets`, `Catalogue`, `Orders`,
-`OwnedCards`, `Diagnostics`, `MeterCharges`, `DirectRechargeProducts`, `DirectRecharges`,
-`OperatorExchanges`, `WebhookEndpoint`, `WebhookEvents` — plus `AnisEnrollmentClient` for bootstrap. The wallet statement and wallet-to-wallet transfer are
-not part of this surface. 50 public error codes, generated
+All 39 routes this version speaks, in twelve operation groups — `Access`, `Profile`, `Wallets`, `Catalogue`, `Orders`,
+`OwnedCards`, `Diagnostics`, `MeterCharges`, `DirectRechargeProducts`, `DirectRecharges`, `WebhookEndpoint`,
+`WebhookEvents` — plus `AnisEnrollmentClient` for bootstrap. The wallet statement and wallet-to-wallet transfer are
+not part of this surface. 48 public error codes, generated
 from the error catalogue, each pinned by a test to its exception type and its order outcome. The signature
 self-check (`Diagnostics`) needs `diagnostics:use` and is the right first call when a signature will not
 verify, because it reports the exact facts the gateway built its base from.
