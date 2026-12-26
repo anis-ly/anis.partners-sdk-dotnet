@@ -9,7 +9,13 @@ All notable changes to the `Anis.Partners` package. Versions follow [Semantic Ve
 - `Orders.CreateBulkAsync` and `Orders.ResumeBulkAsync`: buy 1 to 20 different cards, at most 100 cards in all, in one order on one invoice, all or nothing. The outcomes and the recovery rule are those of `CreateAsync`.
 - `CreateBulkOrderRequest.TotalOf` adds the lines up exactly.
 - `Order.Lines` on every answer to a bulk order; `CardId` and `Quantity` stay for an order of one card.
+- `DirectRechargeRecipientField.IsRequired` says whether a create must carry a value; an optional field may be left out or sent empty.
+- `DirectRecharge.ContactPhone`, `ReferenceNumber` and `PaymentFailureReason` on a full read, and `DirectRechargeSummary.Price`, `Commission`, `ExchangeRate` and `Note` on a list item. All of them are optional.
 - `AnisApiException.RefusedLines` names each card that caused the refusal of a bulk order, with its own code.
+
+### Fixed
+
+- Printing a `CreateDirectRechargeRequest` or a `DirectRecharge` no longer shows the contact phone or the note.
 
 `IOrderOperations` has two new members: a class of your own that implements it, such as a test double, must add them.
 

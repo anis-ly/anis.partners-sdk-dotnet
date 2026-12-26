@@ -35,6 +35,10 @@ public sealed class ProductListFixtureTests
         Assert.False(summary.HasPartialRefund);
         Assert.Equal("جنيه مصري", summary.Payout.Currency.Name);
         Assert.Equal(30412, summary.Number);
+        Assert.Equal(232.500m, summary.Price!.Value.Amount);
+        Assert.Equal(5.000m, summary.Commission!.Value.Amount);
+        Assert.Equal("0.155000", summary.ExchangeRate);
+        Assert.Equal("Family support", summary.Note);
         Assert.Null(page.NextCursor);
     }
 
