@@ -20,6 +20,7 @@ public sealed class ConfigurationTests
             ["AnisPartners:Authority"] = "https://partners.example",
             ["AnisPartners:SignatureLifetime"] = "00:00:45",
             ["AnisPartners:AcceptLanguage"] = "English",
+            ["AnisPartners:SvgCardIcons"] = "true",
             ["AnisPartners:SigningKeyCacheDuration"] = "00:05:00",
             ["AnisPartners:Timeout"] = "00:00:45",
         });
@@ -31,6 +32,7 @@ public sealed class ConfigurationTests
         Assert.Equal(new Uri("https://partners.example"), options.Authority);
         Assert.Equal(TimeSpan.FromSeconds(45), options.SignatureLifetime);
         Assert.Equal(AnisLanguage.English, options.AcceptLanguage);
+        Assert.True(options.SvgCardIcons);
         Assert.Equal(TimeSpan.FromMinutes(5), options.SigningKeyCacheDuration);
         Assert.Equal(TimeSpan.FromSeconds(45), options.Timeout);
 
@@ -257,6 +259,24 @@ public sealed class ConfigurationTests
         // published key document was fetched once.
         AssertSignedBy(Assert.Single(wire.Requests), "partners.example", keyId);
         Assert.Equal(1, wire.KeyDocumentFetches);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task The_svg_card_icons_are_asked_for_only_when_the_option_is_on(bool svg)
+    {
+        using var responseKey = ECDsa.Create(ECCurve.NamedCurves.nistP256);
+        var wire = new RecordingWire(new SignedResponseStub(responseKey, ResponseKeyId) { SignedAt = DateTimeOffset.UtcNow, Body = Order }, responseKey, ResponseKeyId);
+
+        var anis = AnisPartnersClient.Create(
+            new AnisPartnersClientOptions { Authority = new Uri("https://partners.example"), SvgCardIcons = svg }, NewSigner(Guid.NewGuid()), wire);
+
+        await anis.Orders.GetAsync(OperationId, TestContext.Current.CancellationToken);
+
+        var sent = Assert.Single(wire.Requests).Headers;
+        Assert.Equal(svg, sent.TryGetValue("X-Image-Set", out var value));
+        Assert.Equal(svg ? ["svg"] : null, value);
     }
 
     [Fact]

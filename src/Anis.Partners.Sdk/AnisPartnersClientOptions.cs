@@ -51,6 +51,10 @@ public sealed class AnisPartnersClientOptions
     /// <summary>Optional presentation preference sent as <c>Accept-Language</c>.</summary>
     public AnisLanguage AcceptLanguage { get; set; } = AnisLanguage.Unspecified;
 
+    /// <summary>Asks for the SVG card icons (<c>X-Image-Set: svg</c>) wherever an answer carries a card <c>Logo</c>.</summary>
+    /// <remarks>Off by default: PNG or JPEG. While Anis has the SVG icons switched off, the address stays PNG or JPEG.</remarks>
+    public bool SvgCardIcons { get; set; }
+
     /// <summary>How long the published signing-key document is cached before a scheduled re-fetch.</summary>
     /// <remarks>Five minutes by default and at most. An unknown key version triggers a refresh, at most once every 30 seconds.</remarks>
     public TimeSpan SigningKeyCacheDuration { get; set; } = TimeSpan.FromMinutes(5);

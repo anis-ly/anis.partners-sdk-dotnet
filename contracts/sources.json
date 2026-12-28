@@ -10,11 +10,11 @@
     },
     {
       "repository": "anis.partners-consumers-gateway",
-      "revision": "18ca653547b115f56c3cd989c615c82dd145970a",
+      "revision": "69ab29b3c3a1e784085c4e0e4cdf77490e9fe7e9",
       "source": "contracts/openapi/partner-public-v1.json",
       "sourceModified": false,
       "target": "contracts/partner-public-v1.json",
-      "sha256": "c6f6e06b614ba1034fa70bb7c1413c05c23379c1514727df0f88ecd9fb4900a0"
+      "sha256": "07e3f2f086ef76f4caa3eb23581868b772e6484e70c960eeb80b371519bc0b06"
     },
     {
       "repository": "anis.partners-sdk-conformance",

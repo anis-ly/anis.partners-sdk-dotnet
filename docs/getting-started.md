@@ -132,6 +132,7 @@ builder.Services
         options.Authority         = new Uri("https://<the authority Anis gave you>");
         options.SignatureLifetime = TimeSpan.FromSeconds(60);   // 1 to 60 seconds
         options.AcceptLanguage    = AnisLanguage.Arabic;        // presentation only
+        options.SvgCardIcons      = true;                       // SVG card logos; leave it out for PNG or JPEG
     })
     .WithSigner(EcdsaP256Signer.FromPemFile("/secure/partner-key.pem", keyId));
 ```

@@ -12,6 +12,7 @@ All notable changes to the `Anis.Partners` package. Versions follow [Semantic Ve
 - `DirectRechargeRecipientField.IsRequired` says whether a create must carry a value; an optional field may be left out or sent empty.
 - `DirectRecharge.ContactPhone`, `ReferenceNumber` and `PaymentFailureReason` on a full read, and `DirectRechargeSummary.Price`, `Commission`, `ExchangeRate` and `Note` on a list item. All of them are optional.
 - `AnisApiException.RefusedLines` names each card that caused the refusal of a bulk order, with its own code.
+- `AnisPartnersClientOptions.SvgCardIcons`: ask Anis for the SVG card icons: every `logo` of the catalogue, orders and owned cards is then the SVG address. Off by default, and nothing else changes.
 
 ### Fixed
 
