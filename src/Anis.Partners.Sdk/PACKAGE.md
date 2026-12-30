@@ -1,6 +1,10 @@
 # Anis.Partners
 
-Version **2.3.0**. **1.x is deprecated — upgrade.**
+> **Beta.** 2.4.0-beta.1 is a test version and may still change. For live integrations use the stable **2.3.0**. Its new features
+> work only where Anis has opened them: bulk orders are not open in production yet, and the new card icons may still
+> come back as the older images there. See the [changelog](https://github.com/anis-ly/anis.partners-sdk-dotnet/blob/v2.4.0-beta.1/CHANGELOG.md).
+
+Version **2.4.0-beta.1**. **1.x is deprecated — upgrade.**
 
 The .NET client for the Anis Partner API, for **.NET 8** and **.NET 10**.
 
@@ -12,7 +16,7 @@ Version 2.2 adds electricity meter charges, direct recharges, webhook endpoint m
 notifications Anis sends to you.
 
 ```bash
-dotnet add package Anis.Partners --version 2.3.0
+dotnet add package Anis.Partners --version 2.4.0-beta.1
 ```
 
 ```csharp

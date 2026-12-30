@@ -28,7 +28,7 @@ internal sealed class PartnerTransport(
     AnisPartnersClientOptions options,
     ILogger<PartnerTransport>? logger = null)
 {
-    private const string UserAgent = "Anis.Partners/2.3.0";
+    private const string UserAgent = "Anis.Partners/2.4.0-beta.1";
 
     private readonly ILogger _logger = logger ?? NullLogger<PartnerTransport>.Instance;
 
