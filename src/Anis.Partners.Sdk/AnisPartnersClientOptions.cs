@@ -16,6 +16,19 @@ public enum AnisLanguage
     English = 2,
 }
 
+/// <summary>Which card icons the <c>Logo</c> addresses point to. Presentation only.</summary>
+public enum AnisCardIcons
+{
+    /// <summary>Send no preference: the older PNG or JPEG images.</summary>
+    Unspecified = 0,
+
+    /// <summary>The new icons as SVG.</summary>
+    Svg = 1,
+
+    /// <summary>The new icons as PNG.</summary>
+    Png = 2,
+}
+
 /// <summary>Everything the client needs, and deliberately nothing else.</summary>
 /// <remarks>
 /// There is no environment setting. No enum, no flag, no <c>.Staging</c>. Every Anis deployment is a fully
@@ -51,9 +64,9 @@ public sealed class AnisPartnersClientOptions
     /// <summary>Optional presentation preference sent as <c>Accept-Language</c>.</summary>
     public AnisLanguage AcceptLanguage { get; set; } = AnisLanguage.Unspecified;
 
-    /// <summary>Asks for the SVG card icons (<c>X-Image-Set: svg</c>) wherever an answer carries a card <c>Logo</c>.</summary>
-    /// <remarks>Off by default: PNG or JPEG. While Anis has the SVG icons switched off, the address stays PNG or JPEG.</remarks>
-    public bool SvgCardIcons { get; set; }
+    /// <summary>Asks for the new card icons, as SVG or PNG (<c>X-Image-Set</c>), wherever an answer carries a card <c>Logo</c>.</summary>
+    /// <remarks>While Anis has a set switched off, the address stays the older PNG or JPEG, so read the type from the address.</remarks>
+    public AnisCardIcons CardIcons { get; set; } = AnisCardIcons.Unspecified;
 
     /// <summary>How long the published signing-key document is cached before a scheduled re-fetch.</summary>
     /// <remarks>Five minutes by default and at most. An unknown key version triggers a refresh, at most once every 30 seconds.</remarks>
@@ -103,6 +116,13 @@ public sealed class AnisPartnersClientOptions
     {
         AnisLanguage.Arabic => "ar",
         AnisLanguage.English => "en",
+        _ => null,
+    };
+
+    internal string? CardIconsHeader => CardIcons switch
+    {
+        AnisCardIcons.Svg => "svg",
+        AnisCardIcons.Png => "png",
         _ => null,
     };
 }

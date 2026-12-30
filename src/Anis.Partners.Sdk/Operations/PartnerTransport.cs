@@ -303,8 +303,8 @@ internal sealed class PartnerTransport(
         if (options.AcceptLanguageHeader is { } language)
             request.Headers.TryAddWithoutValidation("Accept-Language", language);
 
-        if (options.SvgCardIcons)
-            request.Headers.TryAddWithoutValidation("X-Image-Set", "svg");
+        if (options.CardIconsHeader is { } cardIcons)
+            request.Headers.TryAddWithoutValidation("X-Image-Set", cardIcons);
 
         return request;
     }
